@@ -1,0 +1,130 @@
+<?php
+session_start();
+require __DIR__ . '/database.php'; // make sure this exists
+
+if (isset($_POST['login'])) {
+    $username = $_POST['username'] ?? '';
+    $password = $_POST['password'] ?? '';
+
+    // Escape input for safety
+    $username = mysqli_real_escape_string($conn, $username);
+
+    // Query database
+    $query = "SELECT * FROM users WHERE username='$username'";
+    $result = mysqli_query($conn, $query);
+
+    if (mysqli_num_rows($result) == 1) {
+        $user = mysqli_fetch_assoc($result);
+
+        // Check password
+        if (password_verify($password, $user['password'])) {
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['username'] = $user['username'];
+            
+            // Optional admin check
+            $_SESSION['admin'] = ($user['role'] == 'admin') ? 1 : 0;
+
+            header("Location: dashboard.php");
+            exit();
+        } else {
+            $error = "Incorrect password!";
+        }
+    } else {
+        $error = "Username not found!";
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PRC_BackSystem</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style> body { font-family: 'Poppins', sans-serif; } </style>
+</head>
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-200 via-white to-black-400">
+  
+  <div class="glassmorphism-container w-full max-w-md p-8 rounded-3xl shadow-2xl border border-blue-200 backdrop-blur-lg bg-white/80 transition-transform duration-300 hover:scale-[1.01]">
+      
+      <!-- Logo -->
+      <div class="flex flex-col items-center mb-6">
+        <img src="PRC logo.png" alt="PRC_Back System" class="h-32 w-32 shadow-lg rounded-full border-4 border-blue-900 mb-2 object-cover" />
+        <h2 class="text-3xl font-extrabold text-center text-blue-800 mt-2 tracking-tight leading-none"
+    style="font-family: 'Montserrat', sans-serif;">
+    PRC Back System
+</h2>
+
+</h2>
+
+      <h3 class="text-xl font-semibold text-center text-gray-700 mb-6">System Login</h3>
+
+      <!-- 🔴 DISPLAY ERROR MESSAGE HERE -->
+      <?php if (!empty($error)): ?>
+        <div class="mb-4 bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded-md text-sm flex items-start animate-pulse">
+            <i class="fas fa-exclamation-circle mt-1 mr-2"></i>
+            <div><?php echo $error; ?></div>
+        </div>
+      <?php endif; ?>
+      
+      <form method="post" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Username</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-blue-900">
+              <i class="fas fa-user"></i>
+            </span>
+            <input type="text" name="login" required placeholder="Enter your username"
+              class="mt-1 w-full pl-10 px-4 py-2 border border-gray-300 rounded-lg bg-white/90
+                focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent transition" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-blue-900">
+              <i class="fas fa-lock"></i>
+            </span>
+            <input type="password" name="password" id="password" required placeholder="••••••••"
+              class="mt-1 w-full pl-10 px-4 py-2 border border-gray-300 rounded-lg bg-white/90
+                focus:outline-none focus:ring-2 focus:ring-blue-900 focus:border-transparent pr-10 transition" />
+            <button type="button" onclick="togglePassword()"
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-400 hover:text-blue-900 focus:outline-none">
+              <i class="fas fa-eye" id="eyeIcon"></i>
+            </button>
+          </div>
+        </div>
+        <div class="pt-2">
+          <button type="submit"
+            class="w-full bg-gradient-to-r from-blue-900 to-blue-500 text-white py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl hover:from-blue-900 hover:to-blue-900 transition-all duration-200 transform hover:-translate-y-0.5">
+            Login
+          </button>
+        </div>
+        <div class="pt-2">
+          <a href="sign in.php"
+            class="w-full inline-block text-center bg-gradient-to-r from-blue-600 to-blue-900 text-white py-2.5 rounded-lg font-semibold shadow-lg hover:shadow-xl hover:from-blue-900 hover:to-blue-900 transition-all duration-200 transform hover:-translate-y-0.5 mt-2">
+            Sign In
+          </a>
+        </div>
+      </form>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const passwordInput = document.getElementById("password");
+      const eyeIcon = document.getElementById("eyeIcon");
+      if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = "password";
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      }
+    }
+  </script>
+</body>
+</html>

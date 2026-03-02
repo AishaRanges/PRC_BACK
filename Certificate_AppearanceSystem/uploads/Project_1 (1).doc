@@ -1,0 +1,22 @@
+
+                        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                        <head><title>Project Document</title>
+                        <script>
+                        window.onload = function() { window.print(); };
+                        </script>
+                        </head><body>
+                        <h2 style='text-align:center;text-decoration:underline;'>Project Document</h2>
+                        <br><br>
+                        <table style='width:100%;font-size:18px;font-family:Times New Roman;'>
+                            <tr><td style='width:30%;font-weight:bold;'>Project</td><td>Project " + projectNum + "</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Project Title</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Client</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Budget</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Downpayment</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Balance</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Payment Status</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Project Status</td><td>&nbsp;</td></tr>
+                            <tr><td style='width:30%;font-weight:bold;'>Date Started</td><td>&nbsp;</td></tr>
+                        </table>
+                        </body></html>
+                    
